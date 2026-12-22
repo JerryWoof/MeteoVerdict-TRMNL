@@ -76,7 +76,8 @@
 {%- endif -%}
 
 {%- comment -%} w_chance: the highest chance of rain of the parts of day the window overlaps {%- endcomment -%}
-{%- assign w_chance = 0 -%}{%- assign w_end = hours_n | times: 3600 | plus: now_local -%}
+{%- assign e = hours_n | times: 3600 | plus: now_utc -%}{% include "partials/local" %}
+{%- assign w_chance = 0 -%}{%- assign w_end = le -%}
 {%- for r in forecast.parts -%}
   {%- if r.part == "day" or r.rain_probability == nil -%}{%- continue -%}{%- endif -%}
   {%- assign ps = 0 -%}{%- if r.part == "morning" -%}{%- assign ps = 6 -%}{%- elsif r.part == "afternoon" -%}{%- assign ps = 12 -%}{%- elsif r.part == "evening" -%}{%- assign ps = 18 -%}{%- endif -%}
